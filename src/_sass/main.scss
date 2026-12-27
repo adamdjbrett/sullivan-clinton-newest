@@ -1,0 +1,7 @@
+$intro-transition: none; // no fade-in: content paints immediately
+$phone-columns: 3; // the thumbnails are 100px wide
+$footer-highlight: #ff0000;
+$toc-title-background: #c80000; // white text passes AA on it
+@import "minimal-mistakes/skins/sullivan";
+@import "minimal-mistakes";
+@import "site";

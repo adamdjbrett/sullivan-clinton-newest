@@ -1,6 +1,0 @@
----
-permalink: /metadata.json
-layout: null
-sitemap: false
----
-{% include head/scholarly.html format="json" %}

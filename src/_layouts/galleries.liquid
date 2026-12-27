@@ -1,0 +1,15 @@
+---
+layout: single
+---
+<dl class="metadata-block">
+{% if pid %}<dt>Identifier</dt><dd>{{ pid }}</dd>{% endif %}
+{% if title %}<dt>title</dt><dd>{{ title }}</dd>{% endif %}
+{% if artist %}<dt>Artist</dt><dd>{{ artist }}</dd>{% endif %}
+{% if object_type %}<dt>Type</dt><dd>{{ object_type }}</dd>{% endif %}
+{% if location %}<dt>Location</dt><dd>{{ location }}</dd>{% endif %}
+{% if current_location %}<dt>Current Location</dt><dd>{{ current_location }}</dd>{% endif %}
+{% if _date %}<dt>Date</dt><dd>{{ _date }}</dd>{% endif %}
+{% if source %}<dt>Source</dt><dd><a href="{{ source | absolute: site }}" target="_blank" rel="noreferrer">{{ source | absolute: site | split: "/" | slice: 2 }}</a></dd>{% endif %}
+{% if manifest %}<dt>IIIF Manifest</dt><dd><a href="{{ manifest | absolute: site }}" target="_blank" rel="noreferrer">{{ manifest | absolute: site }}</a></dd>{% endif %}
+</dl>
+{{ content }}

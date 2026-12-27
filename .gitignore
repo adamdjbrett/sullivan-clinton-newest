@@ -1,18 +1,4 @@
-# Created by https://www.gitignore.io/api/jekyll
-# Edit at https://www.gitignore.io/?templates=jekyll
-
-### Jekyll ###
+node_modules/
 _site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
-.bundle/config
-.bundle/
-vendor/
+.cache/
 .DS_Store
-
-# End of https://www.gitignore.io/api/jekyll
-*.lock
-!Gemfile.lock
-
-!assets/js/vendor/

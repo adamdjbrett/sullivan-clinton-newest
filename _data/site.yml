@@ -1,0 +1,32 @@
+title: "Sullivan-Clinton Campaign"
+subtitle: "Then & Now"
+description: "The Sullivan-Clinton Campaign of 1779 was the largest expedition ever before mounted against the Haudenosaunee Confederacy."
+url: https://sullivanclinton.com
+locale: en-US
+logo: /images/fire2.svg
+teaser: /images/teaser.jpg
+og_image: /images/opengraph.jpg
+theme_color: "#ffffff"
+analytics: G-W1W56D8H64
+rel_me: https://proven.lol/9826bb
+twitter: indigenousVI
+yandex_verification: "eb74d53ac97214a4"
+thumb_letterbox: true
+author:
+  name: "Robert Spiegelman"
+  uri: https://sullivanclinton.com/bio/
+  avatar: /images/robert-spiegelman-250x250.jpg
+  bio: "Bob Spiegelman has been a freelance author and film producer, screenwriter, project-developer, multimedia advisor, research director and story consultant on a growing array of film, museum and multimedia projects."
+  location: "New York City"
+  email: "bob@sullivanclinton.com"
+  links:
+    - { label: "Website", icon: "fas fa-fw fa-link", url: "https://thenandnow.us/" }
+footer_links:
+  - { label: "Twitter", icon: "fab fa-fw fa-twitter-square", url: "https://twitter.com/indigenousVI" }
+  - { label: "Instagram", icon: "fab fa-fw fa-instagram", url: "https://www.instagram.com/indigenousvalues/" }
+  - { label: "Facebook", icon: "fab fa-fw fa-facebook-square", url: "https://facebook.com/indigenousvalues" }
+  - { label: "YouTube", icon: "fab fa-fw fa-youtube-square", url: "https://youtube.com/c/IndigenousValuesInitiative" }
+short_name: "Sullivan-Clinton"
+background_color: "#111111"
+indexnow_key: "99b4bb4bb678c04f0e784854c383e8b2"
+keywords: [Sullivan-Clinton Campaign, Haudenosaunee Confederacy, Iroquois, dispossession, New York, Pennsylvania, digital humanities]
