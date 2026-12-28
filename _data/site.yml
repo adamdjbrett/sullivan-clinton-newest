@@ -8,6 +8,7 @@ teaser: /images/teaser.jpg
 og_image: /images/opengraph.jpg
 theme_color: "#ffffff"
 analytics: G-W1W56D8H64
+cloudflare_beacon: af4cf8bf2db24dcea74380983503ae60 # Web Analytics site token; public, it is in every page
 rel_me: https://proven.lol/9826bb
 twitter: indigenousVI
 yandex_verification: "eb74d53ac97214a4"

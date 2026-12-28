@@ -71,8 +71,19 @@ export default function (config) {
 
   config.addShortcode("icon", icon);
   config.addAsyncShortcode("picture", async (src, alt, sizes, eager) => {
-    const images = await Image(`src/static${src}`, { formats: ["avif", "webp"], widths: [400, 640, 960, 1280, 1920], outputDir: "_site/img/", urlPath: "/img/" });
-    return Image.generateHTML(images, { alt: alt ?? "", sizes, decoding: "async", ...(eager ? { loading: "eager", fetchpriority: "high" } : { loading: "lazy" }) });
+    const file = `src/static${src}`;
+    const options = { formats: ["avif", "webp"], widths: [400, 640, 750, 960, 1280, 1440, 1920], outputDir: "_site/img/", urlPath: "/img/" };
+    const html = Image.generateHTML(await Image(file, options), { alt: alt ?? "", sizes, decoding: "async", ...(eager ? { loading: "eager", fetchpriority: "high" } : { loading: "lazy" }) });
+    if (!eager) return html;
+    // From tablets up the hero is a wide strip, so send the middle of the image, cropped to 2:1, not all of it.
+    const wide = await Image(file, {
+      ...options,
+      widths: [750, 1024, 1280, 1440, 1920],
+      transform: (image, { width, height }) => { image.resize({ width, height: Math.min(height, Math.round(width / 2)), fit: "cover" }); },
+      filenameFormat: (id, _src, width, format) => `${id}-wide-${width}.${format}`,
+    });
+    const sources = Object.values(wide).map((set) => `<source media="(min-width: 48em)" type="${set[0].sourceType}" srcset="${set.map((image) => image.srcset).join(", ")}" sizes="100vw">`);
+    return html.replace("<picture>", `<picture>${sources.join("")}`);
   });
 
   // The old thumbnails are small; offer a 400px copy of the full image to sharp screens when it has the same shape.

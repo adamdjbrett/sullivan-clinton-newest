@@ -1,6 +1,6 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-const analytics = document.currentScript.dataset.analytics;
+const { analytics, beacon } = document.currentScript.dataset;
 
 const follow = $(".author__urls-wrapper button");
 follow?.addEventListener("click", () => {
@@ -97,6 +97,11 @@ function startAnalytics() {
   gtag("js", new Date());
   gtag("config", analytics);
   document.head.append(Object.assign(document.createElement("script"), { async: true, src: `https://www.googletagmanager.com/gtag/js?id=${analytics}` }));
+  // Cloudflare Web Analytics, unless Cloudflare has already put it in the page. Not in Europe, as in the dashboard setting this replaces.
+  if (!beacon || $("script[data-cf-beacon]") || Intl.DateTimeFormat().resolvedOptions().timeZone?.startsWith("Europe/")) return;
+  const script = Object.assign(document.createElement("script"), { type: "module", crossOrigin: "anonymous", src: "https://static.cloudflareinsights.com/beacon.min.js" });
+  script.dataset.cfBeacon = JSON.stringify({ token: beacon });
+  document.head.append(script);
 }
 addEventListener("load", () => {
   for (const type of ["pointerdown", "keydown", "scroll"]) addEventListener(type, startAnalytics, { once: true, passive: true });
